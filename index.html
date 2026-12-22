@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>长月，冬至快乐 ❤</title>
+<meta name="description" content="2026 冬至：冬已至，爱亦至。这一页，只给长月。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="长月，冬至快乐 ❤">
+<meta property="og:description" content="冬已至，爱亦至。这一页，只给长月。">
+<meta property="og:image" content="https://wdmoutre9.github.io/ChangYue/share.png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta name="wx.share.title" content="长月，冬至快乐 ❤">
+<meta name="wx.share.desc" content="冬已至，爱亦至。这一页，只给长月。">
+<meta name="wx.share.img" content="https://wdmoutre9.github.io/ChangYue/share.png">
+<meta name="theme-color" content="#0a1230">
+<link rel="apple-touch-icon" href="share.png">
+<link rel="icon" href="share.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#070b1c;color:#f4ecdd;
+  font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  -webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;touch-action:manipulation;}
+body{background:radial-gradient(130% 90% at 50% 0%, #1a2856 0%, #0c1638 42%, #050814 100%);}
+#sky,#fx{position:fixed;top:0;left:0;width:100%;height:100%;display:block;}
+#sky{z-index:0;pointer-events:none;}
+#fx{z-index:2;pointer-events:none;}
+#app{position:fixed;top:0;left:0;right:0;bottom:0;z-index:3;}
+.scene{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px 22px calc(26px + env(safe-area-inset-bottom,0px));opacity:0;transform:translateY(16px);
+  transition:opacity .9s ease,transform .9s ease;pointer-events:none;}
+.scene.on{opacity:1;transform:none;pointer-events:auto;}
+
+/* ---------- 音乐按钮 ---------- */
+#music{position:fixed;top:14px;right:14px;z-index:20;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,216,138,.35);background:rgba(10,18,48,.5);color:rgba(244,236,221,.35);
+  font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;outline:none;margin:0;
+  font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;}
+#music.on{color:#ffd88a;border-color:rgba(255,216,138,.65);animation:glow 2.4s ease-in-out infinite;}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(255,216,138,0);}50%{box-shadow:0 0 14px rgba(255,216,138,.55);}}
+
+/* ---------- 通用 ---------- */
+.date{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.3em;color:rgba(244,236,221,.55);}
+.hint{font-size:14px;letter-spacing:.12em;color:rgba(244,236,221,.62);margin:14px 0 0;line-height:1.7;text-align:center;}
+.tiny{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;color:rgba(244,236,221,.38);margin:22px 0 0;}
+.btn{margin-top:36px;padding:14px 30px;border-radius:999px;border:1px solid rgba(255,216,138,.55);
+  background:linear-gradient(180deg,rgba(255,216,138,.24),rgba(255,216,138,.08));color:#ffe9b8;font-size:16px;letter-spacing:.08em;
+  font-family:inherit;position:relative;line-height:1.2;animation:pulse 2.6s ease-in-out infinite;cursor:pointer;}
+.btn:active{transform:scale(.96);}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,216,138,.32);}50%{box-shadow:0 0 0 12px rgba(255,216,138,0);}}
+.btn.ghost{background:transparent;border-color:rgba(255,216,138,.3);color:rgba(255,233,184,.8);animation:none;box-shadow:none;font-size:14px;padding:11px 24px;}
+
+/* ---------- 月亮 ---------- */
+.moon{position:relative;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 36% 34%, #fff9ea 0%, #ffe9b8 46%, #f4c37a 100%);
+  box-shadow:0 0 34px 8px rgba(255,216,138,.38), 0 0 110px 34px rgba(255,190,100,.16);}
+.moon::after{content:"";position:absolute;left:26%;top:52%;width:22%;height:16%;border-radius:50%;background:rgba(196,150,80,.22);}
+.moon::before{content:"";position:absolute;left:58%;top:28%;width:14%;height:11%;border-radius:50%;background:rgba(196,150,80,.18);}
+
+/* ---------- 场景 0 开场 ---------- */
+#s0 .moon{width:78px;height:78px;margin-bottom:26px;animation:breathe 5s ease-in-out infinite;}
+@keyframes breathe{0%,100%{box-shadow:0 0 34px 8px rgba(255,216,138,.38), 0 0 110px 34px rgba(255,190,100,.16);}
+  50%{box-shadow:0 0 46px 12px rgba(255,216,138,.5), 0 0 140px 46px rgba(255,190,100,.24);}}
+.name{margin:0;font-size:62px;font-weight:400;letter-spacing:.16em;padding-left:.16em;line-height:1.2;color:#fff3d6;
+  text-shadow:0 0 24px rgba(255,216,138,.55), 0 0 60px rgba(255,190,100,.3);}
+.sub{margin:14px 0 0;font-size:20px;letter-spacing:.22em;padding-left:.22em;color:rgba(244,236,221,.9);}
+.sub .heart{display:inline-block;color:#ff6b81;font-size:17px;transform:translateY(-1px);animation:beat 1.6s ease-in-out infinite;}
+@keyframes beat{0%,100%{transform:translateY(-1px) scale(1);}20%{transform:translateY(-1px) scale(1.22);}40%{transform:translateY(-1px) scale(1);}60%{transform:translateY(-1px) scale(1.18);}}
+
+/* ---------- 场景 1 情话 ---------- */
+.dots{display:flex;margin-bottom:26px;}
+.dots i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,216,138,.25);margin:0 5px;transition:all .4s ease;}
+.dots i.on{background:#ffd88a;width:18px;box-shadow:0 0 8px rgba(255,216,138,.6);}
+.letter{width:100%;max-width:342px;min-height:200px;padding:34px 26px;border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid rgba(255,216,138,.18);box-shadow:0 18px 40px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;}
+.line{margin:0;font-size:21px;line-height:1.95;letter-spacing:.06em;text-align:center;min-height:4em;color:#fbf3e4;}
+.line.typing::after{content:"▍";color:#ffd88a;opacity:.8;margin-left:2px;animation:blink .9s steps(1) infinite;}
+@keyframes blink{50%{opacity:0;}}
+.hint3{margin-top:26px;font-size:12px;letter-spacing:.2em;color:rgba(244,236,221,.35);}
+
+/* ---------- 场景 2 汤圆 ---------- */
+.collect{display:flex;margin-bottom:18px;}
+.collect span{width:34px;height:40px;margin:0 4px;display:flex;align-items:center;justify-content:center;font-size:21px;border-radius:9px;
+  border:1px dashed rgba(255,216,138,.28);color:rgba(255,216,138,.22);transition:all .45s ease;}
+.collect span.got{color:#0c1638;background:linear-gradient(180deg,#ffe7a8,#f6c36a);border-color:transparent;
+  box-shadow:0 0 16px rgba(255,200,100,.5);transform:scale(1.08);}
+.ttl{margin:0;font-size:23px;font-weight:400;letter-spacing:.12em;color:#fbf3e4;}
+.hint2{margin:10px 0 0;font-size:13px;letter-spacing:.08em;color:rgba(244,236,221,.5);text-align:center;}
+.soup{margin-top:8px;display:flex;flex-direction:column;align-items:center;}
+.bubble{min-height:78px;width:100%;max-width:320px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:15.5px;line-height:1.7;letter-spacing:.03em;color:#ffeccb;padding:12px 18px;opacity:0;transform:translateY(8px);
+  transition:opacity .5s ease,transform .5s ease;}
+.bubble.show{opacity:1;transform:none;}
+.bowl{position:relative;width:270px;height:172px;}
+.rim{position:absolute;left:0;top:0;width:270px;height:80px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 45%, #f8eed9 0%, #ecdbb9 55%, #d9c49d 100%);
+  box-shadow:inset 0 7px 14px rgba(120,90,50,.35);}
+.body{position:absolute;left:0;top:40px;width:270px;height:124px;border-radius:0 0 135px 135px / 0 0 112px 112px;
+  background:linear-gradient(180deg,#e9eff9 0%,#c6d2e8 52%,#8fa3c6 100%);
+  box-shadow:inset -14px -12px 26px rgba(40,60,100,.28), inset 14px -12px 26px rgba(255,255,255,.28), 0 14px 28px rgba(0,0,0,.4);
+  z-index:1;}
+.ball{position:absolute;width:44px;height:44px;border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:#b3542c;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%, #ffffff 0%, #fff6e6 55%, #f3dfbf 100%);
+  box-shadow:0 3px 7px rgba(80,50,20,.35), inset 0 -3px 5px rgba(200,160,110,.4);
+  transition:transform .4s ease,opacity .4s ease;animation:bob 3.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px);}}
+.ball.eaten{transform:scale(.1) translateY(-26px);opacity:0;pointer-events:none;animation:none;}
+
+/* ---------- 场景 3 结局 ---------- */
+#s3 .moon{width:56px;height:56px;margin-bottom:18px;}
+.final-card{width:100%;max-width:330px;padding:30px 24px 28px;border-radius:24px;text-align:center;
+  background:linear-gradient(180deg,rgba(20,32,74,.72),rgba(10,18,48,.72));
+  border:1px solid rgba(255,216,138,.32);box-shadow:0 20px 50px rgba(0,0,0,.45), 0 0 40px rgba(255,200,100,.08);}
+.date2{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.32em;color:rgba(255,216,138,.7);}
+.big{margin:14px 0 0;font-size:50px;letter-spacing:.16em;padding-left:.16em;line-height:1.25;color:#fff3d6;
+  text-shadow:0 0 22px rgba(255,216,138,.5);}
+.big2{margin:2px 0 0;font-size:25px;letter-spacing:.28em;padding-left:.28em;color:#ffd88a;}
+.orn{margin:18px auto 14px;display:flex;align-items:center;justify-content:center;}
+.orn::before,.orn::after{content:"";width:62px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,216,138,.55));}
+.orn::after{transform:scaleX(-1);}
+.orn b{color:#ff8fa8;font-size:12px;font-weight:400;margin:0 12px;line-height:1;}
+.verse{margin:0;font-size:17px;line-height:1.9;letter-spacing:.08em;color:#f7efe0;}
+.sign{margin:16px 0 0;font-size:14px;letter-spacing:.12em;color:rgba(244,236,221,.66);}
+.tap{margin-top:22px;font-size:12px;letter-spacing:.2em;color:rgba(255,216,138,.5);animation:blink2 2.8s ease-in-out infinite;}
+@keyframes blink2{0%,100%{opacity:.45;}50%{opacity:1;}}
+#again{margin-top:16px;animation:none;box-shadow:none;}
+#diag{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:rgba(0,0,0,.78);color:#ffb0b0;font:12px/1.5 monospace;padding:8px 10px;border-radius:8px;word-break:break-all;}
+.noscript{position:fixed;left:18px;right:18px;top:38%;z-index:60;text-align:center;background:rgba(0,0,0,.78);padding:18px 16px;border-radius:14px;font-size:15px;line-height:1.8;color:#ffe9b8;}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="fx"></canvas>
+<button id="music" type="button" aria-label="音乐">♪</button>
+
+<noscript><div class="noscript">这个页面需要开启 JavaScript 才能互动。<br>请用系统浏览器（华为浏览器 / Safari / Chrome）打开。</div></noscript>
+<div id="diag"></div>
+
+<main id="app">
+
+  <!-- 0 开场 -->
+  <section class="scene on" id="s0">
+    <div class="date">2026 · 12 · 22 · 冬至</div>
+    <div class="moon" style="margin-top:26px"></div>
+    <h1 class="name">长月</h1>
+    <p class="sub">冬至快乐 <span class="heart">❤</span></p>
+    <p class="hint">今夜，是一年里最长的夜</p>
+    <button class="btn" id="start" type="button">轻触 · 拆开这份冬至</button>
+    <p class="tiny">♪ 记得开声音</p>
+  </section>
+
+  <!-- 1 情话 -->
+  <section class="scene" id="s1">
+    <div class="dots" id="dots"></div>
+    <div class="letter"><p class="line" id="line"></p></div>
+    <p class="hint3">轻触屏幕，继续</p>
+  </section>
+
+  <!-- 2 汤圆 -->
+  <section class="scene" id="s2">
+    <div class="collect" id="collect">
+      <span>长</span><span>月</span><span>冬</span><span>至</span><span>快</span><span>乐</span>
+    </div>
+    <h2 class="ttl">长月，吃碗汤圆吧</h2>
+    <p class="hint2" id="s2hint">六颗汤圆，六个字，把它们一颗颗吃掉</p>
+    <div class="soup">
+      <div class="bubble" id="bubble"></div>
+      <div class="bowl">
+        <div class="rim"></div>
+        <div class="body"></div>
+        <div class="ball" data-i="0" style="left:40px;top:2px;animation-delay:-.4s">长</div>
+        <div class="ball" data-i="1" style="left:113px;top:0px;animation-delay:-1s">月</div>
+        <div class="ball" data-i="2" style="left:186px;top:2px;animation-delay:-1.6s">冬</div>
+        <div class="ball" data-i="3" style="left:70px;top:28px;animation-delay:-2.2s">至</div>
+        <div class="ball" data-i="4" style="left:124px;top:40px;animation-delay:-2.8s">快</div>
+        <div class="ball" data-i="5" style="left:180px;top:46px;animation-delay:-1.3s">乐</div>
+      </div>
+    </div>
+    <button class="btn" id="toEnd" type="button" style="display:none">打开最后一封信 ♥</button>
+  </section>
+
+  <!-- 3 结局 -->
+  <section class="scene" id="s3">
+    <div class="moon"></div>
+    <div class="final-card">
+      <div class="date2">2026 · 12 · 22 · 冬至</div>
+      <div class="big">长月</div>
+      <div class="big2">冬至快乐</div>
+      <div class="orn"><b>♥</b></div>
+      <p class="verse">夜再长，也有我陪着你等天亮。</p>
+      <p class="sign">—— 林川</p>
+    </div>
+    <p class="tap">轻触屏幕，放一朵烟花</p>
+    <button class="btn ghost" id="again" type="button">再吃一碗 ↺</button>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  window.onerror = function(msg, src, line){
+    try{
+      var d = document.getElementById('diag');
+      if(d){ d.style.display = 'block'; d.textContent = '脚本出错：' + msg + ' (line ' + line + ')'; }
+    }catch(e){}
+  };
+
+  /* ============ 工具 ============ */
+  function $(id){ return document.getElementById(id); }
+  var PI2 = Math.PI * 2;
+
+  /* ============ 画布与背景 ============ */
+  var sky = $('sky'), sctx = (sky && sky.getContext) ? sky.getContext('2d') : null;
+  var fx = $('fx'), fctx = (fx && fx.getContext) ? fx.getContext('2d') : null;
+  var W = 0, H = 0, DPR = 1, stars = [], snow = [], parts = [], fxDirty = false;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    if(sctx){
+      sky.width = W * DPR; sky.height = H * DPR; sky.style.width = W + 'px'; sky.style.height = H + 'px';
+      sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    if(fctx){
+      fx.width = W * DPR; fx.height = H * DPR; fx.style.width = W + 'px'; fx.style.height = H + 'px';
+      fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    build();
+  }
+  function build(){
+    var i;
+    stars = [];
+    var n = Math.max(24, Math.round(W * H / 9000));
+    for(i = 0; i < n; i++){
+      stars.push({ x: Math.random() * W, y: Math.random() * H * 0.78, r: Math.random() * 1.3 + 0.3,
+        p: Math.random() * PI2, s: 0.6 + Math.random() * 1.5 });
+    }
+    snow = [];
+    var m = Math.max(28, Math.round(W * H / 7000));
+    for(i = 0; i < m; i++){
+      snow.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + 0.6,
+        v: 0.22 + Math.random() * 0.55, d: Math.random() * PI2, a: 0.25 + Math.random() * 0.5,
+        drift: 0.4 + Math.random() * 0.9 });
+    }
+  }
+
+  function drawSky(t){
+    if(!sctx) return;
+    var i, st, f;
+    sctx.clearRect(0, 0, W, H);
+    sctx.fillStyle = '#fff6dd';
+    for(i = 0; i < stars.length; i++){
+      st = stars[i];
+      sctx.globalAlpha = 0.3 + 0.55 * Math.abs(Math.sin(t * 0.001 * st.s + st.p));
+      sctx.beginPath(); sctx.arc(st.x, st.y, st.r, 0, PI2); sctx.fill();
+    }
+    sctx.fillStyle = '#ffffff';
+    for(i = 0; i < snow.length; i++){
+      f = snow[i];
+      f.y += f.v;
+      f.x += Math.sin(t * 0.001 + f.d) * f.drift * 0.3;
+      if(f.y > H + 4){ f.y = -4; f.x = Math.random() * W; }
+      if(f.x < -4) f.x = W + 4; else if(f.x > W + 4) f.x = -4;
+      sctx.globalAlpha = f.a;
+      sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, PI2); sctx.fill();
+    }
+    sctx.globalAlpha = 1;
+  }
+
+  /* ============ 烟花粒子 ============ */
+  var FXC = ['#ffd88a', '#ffb36b', '#ff8fa8', '#ffe9b8', '#ffffff'];
+  function burst(x, y){
+    var c = FXC[(Math.random() * FXC.length) | 0];
+    var n = 32 + ((Math.random() * 12) | 0);
+    for(var i = 0; i < n; i++){
+      var a = (PI2 * i / n) + Math.random() * 0.25;
+      var sp = 1.4 + Math.random() * 3.8;
+      parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8, l: 1,
+        d: 0.008 + Math.random() * 0.011, r: 1.3 + Math.random() * 2.2,
+        c: Math.random() < 0.25 ? FXC[(Math.random() * FXC.length) | 0] : c });
+    }
+    sparkle();
+  }
+  function sparkle(){
+    if(actx && musicOn){ try{ pluck(NOTES.A5, actx.currentTime, 0.09); }catch(e){} }
+  }
+  function drawFx(){
+    if(!fctx) return;
+    if(!parts.length){
+      if(fxDirty){ fctx.clearRect(0, 0, W, H); fxDirty = false; }
+      return;
+    }
+    fxDirty = true;
+    fctx.clearRect(0, 0, W, H);
+    fctx.globalCompositeOperation = 'lighter';
+    for(var i = parts.length - 1; i >= 0; i--){
+      var p = parts[i];
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.03;
+      p.x += p.vx; p.y += p.vy; p.l -= p.d;
+      if(p.l <= 0){ parts.splice(i, 1); continue; }
+      fctx.globalAlpha = Math.max(0, p.l);
+      fctx.fillStyle = p.c;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, PI2); fctx.fill();
+    }
+    fctx.globalAlpha = 1;
+    fctx.globalCompositeOperation = 'source-over';
+  }
+
+  var raf = (window.requestAnimationFrame) ? function(cb){ return window.requestAnimationFrame(cb); }
+    : function(cb){ return setTimeout(function(){ cb(Date.now()); }, 16); };
+  function loop(t){
+    drawSky(t || 0);
+    drawFx();
+    raf(loop);
+  }
+
+  /* ============ 八音盒（Web Audio 合成） ============ */
+  var actx = null, master = null, musicOn = false, loopTimer = null, gen = 0;
+  var musicBtn = $('music');
+  var NOTES = {
+    G2: 98.00, A2: 110.00, C3: 130.81, E3: 164.81,
+    D4: 293.66, E4: 329.63, G4: 392.00, A4: 440.00,
+    C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.00, C6: 1046.50
+  };
+  var MELODY = [
+    ['E5',1],['G5',1],['A5',2],
+    ['G5',1],['E5',1],['D5',2],
+    ['C5',1],['D5',1],['E5',1],['G5',1],
+    ['A5',1.5],['G5',0.5],['E5',2],
+    ['E5',1],['G5',1],['A5',1],['C6',1],
+    ['A5',1],['G5',1],['E5',2],
+    ['D5',1],['E5',1],['G5',1],['E5',1],
+    ['D5',1],['C5',3]
+  ];
+  var BASS = ['C3', 'G2', 'A2', 'E3', 'C3', 'G2', 'A2', 'C3'];
+  var BEAT = 0.5;
+
+  function ensureAudio(){
+    if(actx) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return false;
+    try{
+      actx = new AC();
+      master = actx.createGain();
+      master.gain.value = 0.7;
+      master.connect(actx.destination);
+    }catch(e){ actx = null; return false; }
+    return true;
+  }
+
+  function pluck(freq, t, vel){
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vel, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+    g.connect(master);
+    var harm = [[1, 1], [2, 0.22], [3, 0.07]];
+    for(var i = 0; i < harm.length; i++){
+      var o = actx.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = freq * harm[i][0];
+      var gg = actx.createGain();
+      gg.gain.value = harm[i][1];
+      o.connect(gg); gg.connect(g);
+      o.start(t); o.stop(t + 1.8);
+    }
+  }
+
+  function playLoop(){
+    if(!musicOn || !actx) return;
+    var myGen = ++gen;
+    var dur;
+    try{
+      var t0 = actx.currentTime + 0.12;
+      var i, t;
+      for(i = 0; i < BASS.length; i++){
+        pluck(NOTES[BASS[i]], t0 + i * 4 * BEAT, 0.07);
+      }
+      t = t0;
+      for(i = 0; i < MELODY.length; i++){
+        if(MELODY[i][0] !== 'R') pluck(NOTES[MELODY[i][0]], t, 0.17);
+        t += MELODY[i][1] * BEAT;
+      }
+      dur = t - t0;
+    }catch(e){ return; }
+    clearTimeout(loopTimer);
+    loopTimer = setTimeout(function(){
+      if(gen === myGen && musicOn) playLoop();
+    }, Math.max(200, (dur - 0.18) * 1000));
+  }
+
+  function startMusic(){
+    try{
+      if(!ensureAudio()) return;
+      if(musicOn) return;
+      try{ actx.resume(); }catch(e){}
+      musicOn = true;
+      master.gain.cancelScheduledValues(actx.currentTime);
+      master.gain.setTargetAtTime(0.7, actx.currentTime, 0.06);
+      musicBtn.classList.add('on');
+      playLoop();
+    }catch(e){
+      musicOn = false;
+      try{ musicBtn.classList.remove('on'); }catch(e2){}
+    }
+  }
+  function stopMusic(){
+    if(!musicOn) return;
+    musicOn = false;
+    gen++;
+    clearTimeout(loopTimer);
+    if(actx && master){
+      master.gain.cancelScheduledValues(actx.currentTime);
+      master.gain.setTargetAtTime(0.0001, actx.currentTime, 0.08);
+    }
+    musicBtn.classList.remove('on');
+  }
+  musicBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    try{ if(musicOn) stopMusic(); else startMusic(); }catch(err){}
+  });
+
+  /* ============ 场景控制 ============ */
+  var cur = 0;
+  function go(n){
+    if(n === cur) return;
+    $('s' + cur).classList.remove('on');
+    cur = n;
+    $('s' + n).classList.add('on');
+    if(n === 1 && li < 0) showLine(0);
+    if(n === 3){
+      setTimeout(function(){ burst(W * 0.28, H * 0.3); }, 350);
+      setTimeout(function(){ burst(W * 0.72, H * 0.24); }, 700);
+      setTimeout(function(){ burst(W * 0.5, H * 0.4); }, 1050);
+    }
+  }
+
+  /* ---------- 场景 0 ---------- */
+  $('start').addEventListener('click', function(){
+    go(1);
+    try{ startMusic(); }catch(e){}
+  });
+
+  /* ---------- 场景 1 打字机 ---------- */
+  var LINES = [
+    '冬至，是这一年里夜最长的一天。',
+    '可我不怕夜长。因为想你的夜里，每一秒都心甘情愿。',
+    '熬过今晚，白昼就会一天比一天长。',
+    '就像喜欢你这件事，只会越来越多，不会少。',
+    '夜长，月长，念你更长。长月，长月。'
+  ];
+  var li = -1, typing = false, typeTimer = null, advanceLock = 0;
+  var lineEl = $('line'), dotsEl = $('dots');
+  (function(){
+    for(var i = 0; i < LINES.length; i++) dotsEl.appendChild(document.createElement('i'));
+  })();
+  function setDots(){
+    var ds = dotsEl.children;
+    for(var i = 0; i < ds.length; i++){
+      if(i <= li) ds[i].classList.add('on'); else ds[i].classList.remove('on');
+    }
+  }
+  function showLine(i){
+    li = i;
+    typing = true;
+    advanceLock = Date.now();
+    lineEl.textContent = '';
+    lineEl.classList.add('typing');
+    setDots();
+    var k = 0;
+    (function step(){
+      if(k >= LINES[i].length){
+        typing = false;
+        lineEl.classList.remove('typing');
+        return;
+      }
+      var ch = LINES[i].charAt(k++);
+      lineEl.textContent += ch;
+      var pause = ('，。—…'.indexOf(ch) >= 0) ? 300 : 72;
+      typeTimer = setTimeout(step, pause);
+    })();
+  }
+  function advance(){
+    if(Date.now() - advanceLock < 180) return;
+    advanceLock = Date.now();
+    if(typing){
+      clearTimeout(typeTimer);
+      typing = false;
+      lineEl.textContent = LINES[li];
+      lineEl.classList.remove('typing');
+      return;
+    }
+    if(li < LINES.length - 1){ showLine(li + 1); }
+    else { go(2); }
+  }
+  $('s1').addEventListener('click', advance);
+
+  /* ---------- 场景 2 汤圆 ---------- */
+  var BLESS = [
+    '愿你日子很长，快乐很长，被爱的日子最长。',
+    '愿你抬头有月，低头有灯，身边有我。',
+    '愿这个冬天不冷：手是暖的，胃是暖的，心也是暖的。',
+    '愿所有糟心事都像雪，落到地上就化了。',
+    '愿你想吃的马上吃到，想去的地方说走就走。',
+    '愿你岁岁常乐，年年有我陪你过冬至。'
+  ];
+  var eaten = 0;
+  var bubbleEl = $('bubble');
+  function showBubble(text){
+    bubbleEl.textContent = text;
+    bubbleEl.classList.remove('show');
+    void bubbleEl.offsetWidth;
+    bubbleEl.classList.add('show');
+  }
+  function eat(ball){
+    if(ball.classList.contains('eaten')) return;
+    ball.classList.add('eaten');
+    eaten++;
+    var i = parseInt(ball.getAttribute('data-i'), 10);
+    var got = $('collect').children[i];
+    if(got) got.classList.add('got');
+    showBubble(BLESS[i]);
+    if(actx && musicOn){ try{ pluck(NOTES.C6, actx.currentTime, 0.08); }catch(e){} }
+    if(eaten >= 6){
+      setTimeout(function(){
+        showBubble('六颗都吃完了——甜的、暖的，都给你。');
+        $('toEnd').style.display = '';
+        $('s2hint').style.display = 'none';
+      }, 650);
+    }
+  }
+  (function(){
+    var balls = document.querySelectorAll('#s2 .ball');
+    for(var i = 0; i < balls.length; i++){
+      (function(b){
+        b.addEventListener('click', function(){ eat(b); });
+      })(balls[i]);
+    }
+  })();
+  function resetSoup(){
+    eaten = 0;
+    var balls = document.querySelectorAll('#s2 .ball');
+    for(var i = 0; i < balls.length; i++) balls[i].classList.remove('eaten');
+    var cs = $('collect').children;
+    for(var j = 0; j < cs.length; j++) cs[j].classList.remove('got');
+    bubbleEl.classList.remove('show');
+    bubbleEl.textContent = '';
+    $('toEnd').style.display = 'none';
+    $('s2hint').style.display = '';
+  }
+  $('toEnd').addEventListener('click', function(e){
+    e.stopPropagation();
+    go(3);
+  });
+
+  /* ---------- 场景 3 结局 ---------- */
+  $('s3').addEventListener('click', function(e){
+    if(e.target && e.target.id === 'again') return;
+    burst(e.clientX, e.clientY);
+  });
+  $('again').addEventListener('click', function(e){
+    e.stopPropagation();
+    resetSoup();
+    go(2);
+  });
+
+  /* ============ 启动 ============ */
+  resize();
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function(){ setTimeout(resize, 200); });
+  document.addEventListener('visibilitychange', function(){
+    if(!actx) return;
+    if(document.hidden){ if(musicOn) try{ actx.suspend(); }catch(e){} }
+    else { if(musicOn) try{ actx.resume(); }catch(e){} }
+  });
+  window.requestAnimationFrame ? raf(loop) : raf(loop);
+})();
+</script>
+</body>
+</html>
